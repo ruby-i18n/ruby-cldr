@@ -62,9 +62,9 @@ module Cldr
           end
 
           def xpath_to_key(xpath, kind, context, width)
-            kind    = (xpath =~ %r(/([^\/]*)Width) && Regexp.last_match(1)) || kind
-            context = (xpath =~ %r(Context\[@type='([^\/]*)'\]) && Regexp.last_match(1))&.underscore || context
-            width   = (xpath =~ %r(Width\[@type='([^\/]*)'\]) && Regexp.last_match(1)) || width
+            kind    = (xpath =~ %r(/([^/]*)Width) && Regexp.last_match(1)) || kind
+            context = (xpath =~ %r(Context\[@type='([^/]*)'\]) && Regexp.last_match(1))&.underscore || context
+            width   = (xpath =~ %r(Width\[@type='([^/]*)'\]) && Regexp.last_match(1)) || width
             :"calendars.gregorian.#{kind}s.#{context}.#{width}"
           end
 
@@ -79,7 +79,7 @@ module Cldr
 
                 key_result = select(path).each_with_object({}) do |node, ret|
                   if node.name == "alias"
-                    target = (node.attribute("path").value.match(%r{/([^\/]+)$}) && Regexp.last_match(1)).gsub("era", "").gsub(/s$/, "").downcase
+                    target = (node.attribute("path").value.match(%r{/([^/]+)$}) && Regexp.last_match(1)).gsub("era", "").gsub(/s$/, "").downcase
                     break :"calendars.gregorian.eras.#{target}"
                   end
 
