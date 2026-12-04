@@ -7,7 +7,7 @@ module Cldr
         attr_reader :prefix, :suffix, :integer_format, :fraction_format, :symbols
 
         DEFAULT_SYMBOLS = { group: ",", decimal: ".", plus_sign: "+", minus_sign: "-" }.freeze
-        FORMAT_PATTERN  = /([^0#,\.]*)([0#,\.]+)([^0#,\.]*)$/
+        FORMAT_PATTERN  = /([^0#,.]*)([0#,.]+)([^0#,.]*)$/
 
         def initialize(format, symbols = {})
           @symbols = DEFAULT_SYMBOLS.merge(symbols)
