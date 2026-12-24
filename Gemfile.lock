@@ -138,7 +138,7 @@ GEM
       prism (>= 1.2, < 2.0)
       rbs (>= 3, < 5)
     ruby-progressbar (1.13.0)
-    rubyzip (3.7.1)
+    rubyzip (3.8.0)
     semver2 (3.4.2)
     stringio (3.2.3)
     test-unit (3.8.0)
